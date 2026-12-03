@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div id="formView" class="card">
+    <h1>Online Application Form</h1>
+    <p class="sub">Fill in your details and submit. Fields marked * are required.</p>
+    <div id="errorBox" class="error-box" hidden></div>
+    <form id="regForm" novalidate>
+      <div class="row">
+        <div class="field"><label for="fullname">Full Name *</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g. Asha Rao"></div>
+        <div class="field"><label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="phone">Phone *</label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit number"></div>
+        <div class="field"><label for="dob">Date of Birth *</label>
+          <input type="date" id="dob" name="dob"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Gender *</label>
+          <div class="inline">
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div></div>
+        <div class="field"><label for="course">Course / Position *</label>
+          <select id="course" name="course">
+            <option value="">-- Select --</option>
+            <option>B.Tech Computer Science</option>
+            <option>B.Tech Electronics</option>
+            <option>MBA</option>
+            <option>MCA</option>
+            <option>Software Engineer</option>
+            <option>Data Analyst</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="address">Address *</label>
+        <textarea id="address" name="address" rows="3" placeholder="Street, city, state, PIN"></textarea></div>
+      <div class="row">
+        <div class="field"><label for="country">Country *</label>
+          <select id="country" name="country">
+            <option value="">-- Select --</option>
+            <option>India</option><option>United States</option><option>United Kingdom</option>
+            <option>Canada</option><option>Australia</option><option>Other</option>
+          </select></div>
+        <div class="field"><label>Skills / Interests</label>
+          <div class="inline">
+            <label><input type="checkbox" name="skills[]" value="Programming"> Programming</label>
+            <label><input type="checkbox" name="skills[]" value="Design"> Design</label>
+            <label><input type="checkbox" name="skills[]" value="Analytics"> Analytics</label>
+            <label><input type="checkbox" name="skills[]" value="Communication"> Communication</label>
+          </div></div>
+      </div>
+      <div class="field"><label for="statement">Statement of Purpose</label>
+        <textarea id="statement" name="statement" rows="3" maxlength="500" placeholder="Optional, max 500 characters"></textarea></div>
+      <div class="field"><label class="check"><input type="checkbox" id="terms" name="terms" value="1"> I confirm the information above is correct. *</label></div>
+      <div class="actions">
+        <button type="submit" id="submitBtn" class="btn primary">Submit Application</button>
+        <button type="reset" class="btn">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="resultView" class="card" hidden>
+    <div class="success-banner">&#10003; Application submitted successfully</div>
+    <h1>Application Summary</h1>
+    <table class="summary" id="summaryTable"></table>
+    <div class="actions">
+      <button id="printBtn" class="btn primary">Print</button>
+      <button id="newBtn" class="btn">New Application</button>
+    </div>
+  </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
